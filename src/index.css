@@ -1,0 +1,99 @@
+:root {
+  --bg: #f6efe3;
+  --bg-deep: #e8dbc7;
+  --panel-bg: rgba(255, 250, 243, 0.72);
+  --panel-border: rgba(104, 81, 50, 0.14);
+  --task-bg: rgba(255, 255, 255, 0.86);
+  --task-border: rgba(142, 111, 77, 0.12);
+  --text-strong: #2f2419;
+  --text-muted: #6b5a49;
+  --text-faint: #9a8770;
+  --accent: #de7c4a;
+  --accent-strong: #bd5f2f;
+  --focus-ring: rgba(222, 124, 74, 0.34);
+  --danger: #a33b2f;
+  --shadow-soft: 0 24px 60px rgba(88, 63, 39, 0.14);
+  --sans: 'Avenir Next', 'Segoe UI', sans-serif;
+  --heading: 'Iowan Old Style', 'Palatino Linotype', serif;
+
+  font: 17px/1.5 var(--sans);
+  color: var(--text-muted);
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.7), transparent 28%),
+    radial-gradient(circle at right, rgba(221, 154, 92, 0.16), transparent 28%),
+    linear-gradient(180deg, var(--bg), var(--bg-deep));
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: auto;
+  inline-size: 16rem;
+  block-size: 16rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+body::before {
+  top: 3rem;
+  right: 4rem;
+}
+
+body::after {
+  left: -2rem;
+  bottom: 2rem;
+}
+
+#root {
+  width: min(1100px, calc(100% - 2rem));
+  margin: 0 auto;
+  min-height: 100svh;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--heading);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: clamp(3rem, 6vw, 4.9rem);
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+p,
+dl {
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}

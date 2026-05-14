@@ -1,0 +1,234 @@
+.app-shell {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+  padding: 2rem;
+  box-sizing: border-box;
+  min-height: 100%;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+}
+
+.hero-panel,
+.board-panel {
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(16px);
+}
+
+.hero-panel {
+  flex: 0 1 24rem;
+  padding: 2rem;
+  text-align: left;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.75), transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 247, 237, 0.84));
+}
+
+.board-panel {
+  flex: 1 1 auto;
+  padding: 2rem;
+}
+
+.eyebrow,
+.section-label {
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+
+.hero-copy {
+  max-width: 28ch;
+  margin-bottom: 2rem;
+  color: var(--text-muted);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
+
+  div {
+    padding: 1rem;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(204, 213, 174, 0.55);
+  }
+
+  dt {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.35rem;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+
+  @media (max-width: 520px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.task-form {
+  margin-bottom: 1.5rem;
+}
+
+.task-label {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.task-input-row {
+  display: flex;
+  gap: 0.75rem;
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+  }
+}
+
+.task-input-row input,
+.task-input-row button,
+.ghost-button {
+  font: inherit;
+}
+
+.task-input-row input {
+  flex: 1 1 auto;
+  border: 1px solid var(--panel-border);
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 16px;
+  padding: 0.95rem 1rem;
+  color: var(--text-strong);
+}
+
+.task-input-row input::placeholder {
+  color: var(--text-faint);
+}
+
+.task-input-row button,
+.ghost-button {
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.task-input-row button {
+  padding: 0.95rem 1.2rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #fffdf8;
+  box-shadow: 0 18px 32px rgba(193, 97, 46, 0.24);
+}
+
+.task-input-row button:hover,
+.ghost-button:hover {
+  transform: translateY(-1px);
+}
+
+.task-input-row input:focus-visible,
+.task-input-row button:focus-visible,
+.task-main input:focus-visible,
+.ghost-button:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.form-error {
+  margin: 0.75rem 0 0;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.task-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.05rem;
+  border-radius: 20px;
+  background: var(--task-bg);
+  border: 1px solid var(--task-border);
+
+  @media (max-width: 640px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  flex: 1 1 auto;
+}
+
+.task-main input {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  accent-color: var(--accent-strong);
+}
+
+.task-main span {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.task-main strong {
+  color: var(--text-strong);
+  font-size: 1rem;
+}
+
+.task-main small {
+  color: var(--text-muted);
+}
+
+.task-main input:checked + span strong {
+  text-decoration: line-through;
+  color: var(--text-faint);
+}
+
+.ghost-button {
+  align-self: center;
+  padding: 0.7rem 1rem;
+  background: rgba(126, 56, 23, 0.08);
+  color: var(--text-strong);
+}
+
+.ghost-button:hover {
+  background: rgba(126, 56, 23, 0.12);
+}
